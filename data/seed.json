@@ -1,0 +1,65 @@
+{
+  "seller": {
+    "id": "sunita-001",
+    "name": "Sunita",
+    "nameHindi": "सुनीता",
+    "business": "Sunita's Home Tiffin Service",
+    "businessHindi": "सुनीता का घर का टिफिन",
+    "city": "Lucknow",
+    "phone": "+91-9876543210",
+    "language": "hi-IN",
+    "paytmMerchantId": "PYTM-SUNITA-001",
+    "paytmQrActive": true,
+    "monthsOnPaytm": 14
+  },
+  "customers": [
+    { "id": "c1", "name": "Priya Sharma", "phone": "+91-9876500001", "totalOrders": 22, "totalSpent": 8600, "lastOrderDaysAgo": 1, "favoriteItem": "deluxe thali", "paymentReliability": 96, "onTimePayments": 21, "latePayments": 1, "tag": "regular" },
+    { "id": "c2", "name": "Ankit Verma", "phone": "+91-9876500002", "totalOrders": 18, "totalSpent": 7400, "lastOrderDaysAgo": 3, "favoriteItem": "lunch combo", "paymentReliability": 89, "onTimePayments": 16, "latePayments": 2, "tag": "regular" },
+    { "id": "c3", "name": "Neha Singh", "phone": "+91-9876500003", "totalOrders": 8, "totalSpent": 1900, "lastOrderDaysAgo": 18, "favoriteItem": "mini thali", "paymentReliability": 75, "onTimePayments": 6, "latePayments": 2, "tag": "irregular" },
+    { "id": "c4", "name": "Suresh Yadav", "phone": "+91-9876500004", "totalOrders": 30, "totalSpent": 12500, "lastOrderDaysAgo": 2, "favoriteItem": "monthly plan", "paymentReliability": 100, "onTimePayments": 30, "latePayments": 0, "tag": "vip" },
+    { "id": "c5", "name": "Anjali Gupta", "phone": "+91-9876500005", "totalOrders": 12, "totalSpent": 3200, "lastOrderDaysAgo": 7, "favoriteItem": "lunch combo", "paymentReliability": 92, "onTimePayments": 11, "latePayments": 1, "tag": "regular" },
+    { "id": "c6", "name": "Ravi Kumar", "phone": "+91-9876500006", "totalOrders": 14, "totalSpent": 4400, "lastOrderDaysAgo": 11, "favoriteItem": "lunch combo", "paymentReliability": 71, "onTimePayments": 10, "latePayments": 4, "tag": "risky" }
+  ],
+  "orders": [
+    { "id": "o001", "customerId": "c4", "customerName": "Suresh Yadav", "amount": 5000, "items": "Monthly plan - 25 lunches", "status": "paid", "createdDaysAgo": 30, "paymentLink": "https://paytm.me/link/PYTM-o001" },
+    { "id": "o002", "customerId": "c1", "customerName": "Priya Sharma", "amount": 1250, "items": "Weekly plan - 5 deluxe thalis", "status": "paid", "createdDaysAgo": 28, "paymentLink": "https://paytm.me/link/PYTM-o002" },
+    { "id": "o003", "customerId": "c2", "customerName": "Ankit Verma", "amount": 900, "items": "Weekly plan - 5 lunch combos", "status": "paid", "createdDaysAgo": 27, "paymentLink": "https://paytm.me/link/PYTM-o003" },
+    { "id": "o004", "customerId": "c5", "customerName": "Anjali Gupta", "amount": 540, "items": "3 lunch combos", "status": "paid", "createdDaysAgo": 24, "paymentLink": "https://paytm.me/link/PYTM-o004" },
+    { "id": "o005", "customerId": "c1", "customerName": "Priya Sharma", "amount": 1250, "items": "Weekly plan - 5 deluxe thalis", "status": "paid", "createdDaysAgo": 21, "paymentLink": "https://paytm.me/link/PYTM-o005" },
+    { "id": "o006", "customerId": "c2", "customerName": "Ankit Verma", "amount": 900, "items": "Weekly plan - 5 lunch combos", "status": "paid", "createdDaysAgo": 20, "paymentLink": "https://paytm.me/link/PYTM-o006" },
+    { "id": "o007", "customerId": "c6", "customerName": "Ravi Kumar", "amount": 720, "items": "4 lunch combos", "status": "paid", "createdDaysAgo": 18, "paymentLink": "https://paytm.me/link/PYTM-o007" },
+    { "id": "o008", "customerId": "c3", "customerName": "Neha Singh", "amount": 450, "items": "3 mini thalis", "status": "paid", "createdDaysAgo": 17, "paymentLink": "https://paytm.me/link/PYTM-o008" },
+    { "id": "o009", "customerId": "c5", "customerName": "Anjali Gupta", "amount": 720, "items": "4 lunch combos", "status": "paid", "createdDaysAgo": 16, "paymentLink": "https://paytm.me/link/PYTM-o009" },
+    { "id": "o010", "customerId": "c1", "customerName": "Priya Sharma", "amount": 1250, "items": "Weekly plan - 5 deluxe thalis", "status": "paid", "createdDaysAgo": 14, "paymentLink": "https://paytm.me/link/PYTM-o010" },
+    { "id": "o011", "customerId": "c2", "customerName": "Ankit Verma", "amount": 1620, "items": "Office bulk - 9 lunch combos", "status": "paid", "createdDaysAgo": 12, "paymentLink": "https://paytm.me/link/PYTM-o011" },
+    { "id": "o012", "customerId": "c4", "customerName": "Suresh Yadav", "amount": 5500, "items": "Monthly plan - 25 lunches", "status": "paid", "createdDaysAgo": 10, "paymentLink": "https://paytm.me/link/PYTM-o012" },
+    { "id": "o013", "customerId": "c5", "customerName": "Anjali Gupta", "amount": 540, "items": "3 lunch combos", "status": "paid", "createdDaysAgo": 9, "paymentLink": "https://paytm.me/link/PYTM-o013" },
+    { "id": "o014", "customerId": "c1", "customerName": "Priya Sharma", "amount": 1250, "items": "Weekly plan - 5 deluxe thalis", "status": "paid", "createdDaysAgo": 7, "paymentLink": "https://paytm.me/link/PYTM-o014" },
+    { "id": "o015", "customerId": "c2", "customerName": "Ankit Verma", "amount": 900, "items": "Weekly plan - 5 lunch combos", "status": "paid", "createdDaysAgo": 6, "paymentLink": "https://paytm.me/link/PYTM-o015" },
+    { "id": "o016a", "customerId": "c4", "customerName": "Suresh Yadav", "amount": 4800, "items": "Monthly plan renewal - 24 lunches", "status": "paid", "createdDaysAgo": 3, "paymentLink": "https://paytm.me/link/PYTM-o016a" },
+    { "id": "o016b", "customerId": "c1", "customerName": "Priya Sharma", "amount": 1250, "items": "Weekly plan - 5 deluxe thalis", "status": "paid", "createdDaysAgo": 5, "paymentLink": "https://paytm.me/link/PYTM-o016b" },
+    { "id": "o016", "customerId": "c1", "customerName": "Priya Sharma", "amount": 200, "items": "1 deluxe thali", "status": "paid", "createdDaysAgo": 1, "paymentLink": "https://paytm.me/link/PYTM-o016" },
+    { "id": "o017", "customerId": "c4", "customerName": "Suresh Yadav", "amount": 250, "items": "1 deluxe thali", "status": "paid", "createdDaysAgo": 2, "paymentLink": "https://paytm.me/link/PYTM-o017" },
+    { "id": "o018", "customerId": "c2", "customerName": "Ankit Verma", "amount": 180, "items": "1 lunch combo", "status": "pending", "createdDaysAgo": 4, "paymentLink": "https://paytm.me/link/PYTM-o018" },
+    { "id": "o019", "customerId": "c6", "customerName": "Ravi Kumar", "amount": 360, "items": "2 lunch combos", "status": "pending", "createdDaysAgo": 3, "paymentLink": "https://paytm.me/link/PYTM-o019" },
+    { "id": "o020", "customerId": "c3", "customerName": "Neha Singh", "amount": 150, "items": "1 mini thali", "status": "pending", "createdDaysAgo": 1, "paymentLink": "https://paytm.me/link/PYTM-o020" },
+    { "id": "o021", "customerId": "c5", "customerName": "Anjali Gupta", "amount": 540, "items": "3 lunch combos", "status": "pending", "createdDaysAgo": 2, "paymentLink": "https://paytm.me/link/PYTM-o021" }
+  ],
+  "expenses": [
+    { "id": "e001", "category": "Raw materials", "amount": 2200, "note": "Weekly groceries — sabzi, dal, atta", "daysAgo": 28 },
+    { "id": "e002", "category": "Gas + utilities", "amount": 800, "note": "Cooking gas refill", "daysAgo": 25 },
+    { "id": "e003", "category": "Raw materials", "amount": 2400, "note": "Weekly groceries + masale", "daysAgo": 21 },
+    { "id": "e004", "category": "Packaging", "amount": 600, "note": "Tiffin boxes + foil", "daysAgo": 18 },
+    { "id": "e005", "category": "Raw materials", "amount": 2100, "note": "Weekly groceries", "daysAgo": 14 },
+    { "id": "e006", "category": "Raw materials", "amount": 2800, "note": "Office bulk - extra groceries", "daysAgo": 12 },
+    { "id": "e007", "category": "Delivery", "amount": 500, "note": "Delivery boy weekly", "daysAgo": 7 },
+    { "id": "e008", "category": "Raw materials", "amount": 2000, "note": "Weekly groceries", "daysAgo": 4 },
+    { "id": "e009", "category": "Gas + utilities", "amount": 800, "note": "Gas refill", "daysAgo": 2 }
+  ],
+  "broadcasts": [],
+  "loanOffers": [],
+  "pendingActions": [],
+  "events": [
+    { "id": "evt001", "type": "system", "message": "Connected to Paytm for Business — 14 months active", "timestamp": "month-ago" }
+  ]
+}

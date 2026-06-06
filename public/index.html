@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dukaan Saathi · AI Financial Copilot on Paytm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- ONBOARDING MODAL — shown on first run when no merchant.json exists -->
+  <div class="modal-backdrop" id="onboardModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Set up your business</h2>
+        <div class="modal-sub">Takes 30 seconds. You can edit anytime later from the gear icon.</div>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label>Your name</label>
+          <input type="text" id="mName" placeholder="e.g. Sunita Devi">
+        </div>
+        <div class="field">
+          <label>Business name</label>
+          <input type="text" id="mBusiness" placeholder="e.g. Sunita's Home Tiffin Service">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>City</label>
+            <input type="text" id="mCity" placeholder="e.g. Lucknow">
+          </div>
+          <div class="field">
+            <label>Phone (optional)</label>
+            <input type="tel" id="mPhone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Language</label>
+            <select id="mLang">
+              <option value="hi-IN" selected>Hindi (हिंदी)</option>
+              <option value="en-IN">English</option>
+              <option value="ta-IN">Tamil (தமிழ்)</option>
+              <option value="te-IN">Telugu (తెలుగు)</option>
+              <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+              <option value="ml-IN">Malayalam (മലയാളം)</option>
+              <option value="mr-IN">Marathi (मराठी)</option>
+              <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+              <option value="bn-IN">Bengali (বাংলা)</option>
+              <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Months on Paytm</label>
+            <input type="number" id="mMonths" min="0" max="120" value="6">
+          </div>
+        </div>
+        <div class="mode-toggle">
+          <div class="mode-label">Start with:</div>
+          <label class="mode-card">
+            <input type="radio" name="mMode" value="fresh" checked>
+            <div class="mode-card-body">
+              <div class="mode-card-title">Empty ledger</div>
+              <div class="mode-card-desc">Start fresh — add your own customers and orders</div>
+            </div>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="mMode" value="demo">
+            <div class="mode-card-body">
+              <div class="mode-card-title">Sample tiffin data</div>
+              <div class="mode-card-desc">Pre-loaded 6 customers + 23 orders to explore the features</div>
+            </div>
+          </label>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary" id="onboardSubmit">Get started →</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo-mark">दS</div>
+      <div class="brand-text">
+        <div class="brand-name">Dukaan Saathi</div>
+        <div class="brand-sub">AI Financial Copilot · on <span class="paytm-mark">Paytm for Business</span></div>
+      </div>
+    </div>
+    <div class="seller-chip">
+      <div class="seller-avatar" id="sellerInitial">S</div>
+      <div>
+        <div class="seller-name" id="sellerName">Sunita</div>
+        <div class="seller-meta" id="sellerMeta">Sunita's Home Tiffin Service · Lucknow</div>
+      </div>
+      <div class="paytm-active" title="Active Paytm merchant for 14 months">
+        <span class="dot"></span> Paytm active <span id="monthsLabel">14mo</span>
+      </div>
+      <button class="gear-btn" id="gearBtn" title="Edit business info">⚙</button>
+    </div>
+  </header>
+
+  <!-- HERO STRIP: Health Score + Next Best Actions -->
+  <section class="hero-strip">
+    <div class="health-card">
+      <div class="health-header">
+        <div>
+          <div class="health-label">Business Health Score</div>
+          <div class="health-band" id="healthBand">Good</div>
+        </div>
+        <div class="health-score-display">
+          <div class="health-score" id="healthScore">—</div>
+          <div class="health-divisor">/ 100</div>
+        </div>
+      </div>
+      <div class="health-bar"><div class="health-bar-fill" id="healthBarFill"></div></div>
+      <div class="health-next" id="healthNext">Loading...</div>
+      <div class="health-dimensions" id="healthDimensions"></div>
+    </div>
+
+    <div class="actions-card">
+      <div class="actions-header">
+        <span class="actions-title">What should you do next?</span>
+        <span class="actions-pill">AI recommendation</span>
+      </div>
+      <div class="actions-list" id="actionsList"></div>
+    </div>
+  </section>
+
+  <main class="grid">
+
+    <!-- LEFT: Voice & action panel -->
+    <section class="voice-panel">
+      <div class="panel-header">
+        <h2>Voice agent</h2>
+        <span class="mode-badge" id="modeBadge">mock mode</span>
+      </div>
+
+      <div class="mic-area">
+        <button class="mic-btn" id="micBtn" aria-label="Record voice command">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+        </button>
+        <p class="mic-hint" id="micHint">Tap and speak in Hindi</p>
+      </div>
+
+      <div class="quick-row">
+        <input id="textInput" type="text" placeholder="Or type a command (Hindi / English / Hinglish)..." />
+        <button class="btn-secondary" id="textSend">Send</button>
+      </div>
+
+      <!-- Risk banner (fraud check) -->
+      <div class="risk-banner" id="riskBanner" hidden>
+        <div class="risk-icon">⚠</div>
+        <div class="risk-content">
+          <div class="risk-title">Risk check flagged this</div>
+          <div class="risk-reasons" id="riskReasons"></div>
+        </div>
+      </div>
+
+      <!-- Pending confirmation (security gating) -->
+      <div class="confirm-card" id="confirmCard" hidden>
+        <div class="confirm-header">
+          <span class="confirm-pill">Confirmation required</span>
+          <span class="confirm-secure">🔒 fintech-grade gating</span>
+        </div>
+        <div class="confirm-reason" id="confirmReason"></div>
+        <div class="confirm-actions">
+          <button class="btn-primary" id="confirmYesBtn">Yes, confirm</button>
+          <button class="btn-ghost-dark" id="confirmNoBtn">Cancel</button>
+        </div>
+        <div class="confirm-hint">Say "Haan" to confirm by voice, or "Nahi" to cancel.</div>
+      </div>
+
+      <div class="transcript-card" id="transcriptCard" hidden>
+        <div class="card-label">You said</div>
+        <div class="transcript" id="transcript"></div>
+      </div>
+
+      <div class="response-card" id="responseCard" hidden>
+        <div class="card-label">Dukaan Saathi <span class="intent-pill" id="intentPill"></span></div>
+        <div class="response-hindi" id="responseHindi"></div>
+        <div class="response-english" id="responseEnglish"></div>
+        <audio id="ttsAudio" hidden></audio>
+      </div>
+
+      <div class="action-card" id="actionCard" hidden>
+        <div class="card-label">What happened</div>
+        <div id="actionContent"></div>
+      </div>
+
+      <!-- Loan hero (with explainable reasoning) -->
+      <div class="loan-hero" id="loanHero" hidden>
+        <div class="loan-badge">Working capital pre-approved</div>
+        <div class="loan-headline" id="loanHeadline">You qualify for ₹—</div>
+        <div class="loan-sub" id="loanSub">Based on Paytm transaction history</div>
+        <div class="loan-explain" id="loanExplain"></div>
+        <div class="loan-breakdown" id="loanBreakdown"></div>
+        <div class="loan-actions">
+          <button class="btn-primary" id="acceptLoanBtn">Accept loan</button>
+          <button class="btn-ghost" id="declineLoanBtn">Maybe later</button>
+        </div>
+        <div class="loan-paytm-earn" id="loanEarn"></div>
+      </div>
+
+      <div class="suggestions">
+        <div class="suggestion-label">Try saying:</div>
+        <div class="chips">
+          <button class="chip" data-text="Priya ko 1250 ka link bhejo, weekly plan 5 deluxe thali">Send Priya ₹1250 link</button>
+          <button class="chip" data-text="Priya paid">Priya paid</button>
+          <button class="chip" data-text="Sabzi aur dal 1800 rupees ka kharcha">Log ₹1800 expense</button>
+          <button class="chip" data-text="Aaj kitna sale aaya">How much this month?</button>
+          <button class="chip" data-text="Mera business health score kya hai">Business health score</button>
+          <button class="chip" data-text="Kisko pehle follow up karna chahiye">Who to chase first</button>
+          <button class="chip" data-text="Agle hafte 12000 ka stock kharidu kya">Can I buy ₹12k stock?</button>
+          <button class="chip" data-text="Sab customers ko new menu batao">Broadcast new menu</button>
+          <button class="chip" data-text="Rajesh ko 8000 ka link bhejo">⚠ Risky: ₹8k to new customer</button>
+          <button class="chip chip-hero" id="loanCheckChip">Check loan eligibility</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Live ledger -->
+    <aside class="ledger">
+      <div class="ledger-header">
+        <h2>Live ledger</h2>
+        <button class="btn-link" id="resetBtn">Reset</button>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric metric-primary">
+          <div class="metric-label">Revenue (30d)</div>
+          <div class="metric-value" id="mRevenue">₹0</div>
+        </div>
+        <div class="metric metric-warn">
+          <div class="metric-label">Pending</div>
+          <div class="metric-value" id="mPending">₹0</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Expenses</div>
+          <div class="metric-value" id="mExpenses">₹0</div>
+        </div>
+        <div class="metric metric-success">
+          <div class="metric-label">Profit</div>
+          <div class="metric-value" id="mProfit">₹0</div>
+        </div>
+      </div>
+
+      <div class="pulse-line" id="pulseLine"></div>
+
+      <div class="ledger-tabs">
+        <button class="tab active" data-tab="pending">Pending (smart)</button>
+        <button class="tab" data-tab="orders">Orders</button>
+        <button class="tab" data-tab="customers">Customers</button>
+        <button class="tab" data-tab="audit">Audit trail</button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" id="panel-pending">
+          <div class="list" id="pendingList"></div>
+        </div>
+        <div class="tab-panel" id="panel-orders">
+          <div class="list" id="ordersList"></div>
+        </div>
+        <div class="tab-panel" id="panel-customers">
+          <div class="list" id="customersList"></div>
+        </div>
+        <div class="tab-panel" id="panel-audit">
+          <div class="audit-note">🔒 Every voice command, AI decision, confirmation and ledger write is logged with a timestamp for fintech traceability.</div>
+          <div class="list" id="eventsList"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Built on Paytm + Sarvam AI</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

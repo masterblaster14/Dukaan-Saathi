@@ -1,0 +1,61 @@
+# ============================================================
+# Dukaan Saathi · .gitignore
+# ============================================================
+
+# --- Dependencies ---
+node_modules/
+
+# --- Environment & secrets (NEVER commit these) ---
+.env
+.env.local
+.env.*.local
+.env.production
+*.pem
+*.key
+
+# --- Runtime state (merchant-specific, not source) ---
+data/merchant.json
+data/runtime.json
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# --- Build artifacts ---
+dist/
+build/
+out/
+*.pid
+*.seed
+
+# --- Coverage / testing ---
+coverage/
+.nyc_output/
+*.lcov
+
+# --- Misc ---
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+tmp/
+temp/
